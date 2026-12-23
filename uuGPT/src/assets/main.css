@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";
+}
+
+/* 全局自定义滚动条样式 */
+* {
+  /* Firefox */
+  scrollbar-width: thin;              /* thin | auto | none */
+  scrollbar-color: rgba(120,120,128,0.35) transparent;
+}
+
+/* 通用滚动边缘渐隐（通过 CSS mask），配合 v-scroll-fade 指令动态调整 */
+@property --fade-top-strength {       /* 0 隐藏渐隐；1 显示渐隐，可过渡 */
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --fade-bottom-strength {    /* 0 隐藏渐隐；1 显示渐隐，可过渡 */
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --fade-left-strength {      /* 水平左侧 */
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --fade-right-strength {     /* 水平右侧 */
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.scroll-fade {
+  /* 可调参数：垂直/水平渐隐高度与显示强度（由指令写入 0/1） */
+  --fade-size: 16px;                  /* 垂直渐隐高度，可在容器上覆盖 */
+  --fade-x-size: var(--fade-size);    /* 水平渐隐高度，默认跟随 --fade-size */
+  --fade-top-strength: 1;
+  --fade-bottom-strength: 1;
+  --fade-left-strength: 0;
+  --fade-right-strength: 0;
+  /* 控制渐隐显示位置：1 启用，0 禁用（默认都启用） */
+  --fade-top-enabled: 1;
+  --fade-bottom-enabled: 1;
+
+  /* 过渡动画：显示/隐藏渐隐 0.2s */
+  transition:
+    --fade-top-strength 0.2s ease,
+    --fade-bottom-strength 0.2s ease,
+    --fade-left-strength 0.2s ease,
+    --fade-right-strength 0.2s ease;
+
+  /* 添加必要的 mask 属性以确保 mask-image 正常工作 */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  /* 垂直方向渐隐 mask（根据 --fade-top-enabled 和 --fade-bottom-enabled 控制显示位置） */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,calc(1 - var(--fade-top-strength) * var(--fade-top-enabled))) 0,
+    rgba(0,0,0,1) calc(var(--fade-top-enabled) * var(--fade-size)),
+    rgba(0,0,0,1) calc(100% - var(--fade-bottom-enabled) * var(--fade-size)),
+    rgba(0,0,0,calc(1 - var(--fade-bottom-strength) * var(--fade-bottom-enabled))) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,calc(1 - var(--fade-top-strength) * var(--fade-top-enabled))) 0,
+    rgba(0,0,0,1) calc(var(--fade-top-enabled) * var(--fade-size)),
+    rgba(0,0,0,1) calc(100% - var(--fade-bottom-enabled) * var(--fade-size)),
+    rgba(0,0,0,calc(1 - var(--fade-bottom-strength) * var(--fade-bottom-enabled))) 100%
+  );
+}
+
+/* Chrome/Edge/Safari */
+::-webkit-scrollbar {
+  width: 9px;                         /* vertical */
+  height: 9px;                        /* horizontal */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;            /* no background */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(120,120,128,0.35);
+  border-radius: 999px;
+  border: 2px solid transparent;      /* creates inset effect without track bg */
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120,120,128,0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  * {
+    scrollbar-color: rgba(170,170,180,0.35) transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(170,170,180,0.35);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(170,170,180,0.55);
+  }
+}
+
+/* Disabled checkbox 自定义背景色 */
+input[type="checkbox"].disabled-checkbox:disabled {
+  accent-color: rgba(74, 146, 140, 0.6) !important; /* themegreen with 60% opacity for checked state */
+  cursor: not-allowed;
+  opacity: 1 !important; /* 保持完全不透明，只改变背景色 */
+  /* 移除浏览器默认样式，自定义 checkbox */
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent !important;
+  border-radius: 0.2rem;
+  position: relative;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"].disabled-checkbox:disabled:checked {
+  accent-color: rgba(74, 146, 140, 0.6) !important; /* themegreen with 60% opacity when checked */
+  background-color: rgba(74, 146, 140, 0.6) !important;
+}
+
+/* 选中标记 - 白色勾选符号 */
+input[type="checkbox"].disabled-checkbox:disabled:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.375rem;
+  height: 0.75rem;
+  border: solid white;
+  border-width: 0 0.125rem 0.125rem 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* 移动端视口高度处理 - 使用触屏检测而非宽度 */
+:root {
+  --viewport-height: 100vh;
+}
+
+/* 支持 dvh 的浏览器使用动态视口高度 */
+@supports (height: 100dvh) {
+  :root {
+    --viewport-height: 100dvh;
+  }
+}
+
+/* 使用触屏媒体查询替代宽度查询 */
+@media (pointer: coarse) {
+  /* 触屏设备（包括大屏平板）使用 dvh；不强制禁用滚动 */
+  html, body {
+    min-height: var(--viewport-height);
+    min-height: 100dvh; /* 优先使用 dvh */
+  }
+  
+  #app {
+    min-height: var(--viewport-height);
+    min-height: 100dvh;
+    position: relative;
+  }
+}
+
+/* 兼容性：对于不支持 pointer 媒体查询的浏览器，使用触屏检测类 */
+.touch-device html,
+.touch-device body {
+  min-height: var(--viewport-height);
+  min-height: 100dvh;
+}
+
+.touch-device #app {
+  min-height: var(--viewport-height);
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* 仅在需要锁定高度的页面使用（如 chat、framed） */
+.touch-height {
+  height: var(--viewport-height);
+  height: 100dvh;
+}
+
+/* 移动端滚动优化 - 同样使用触屏检测 */
+@media (pointer: coarse) {
+  /* 改善触摸滚动体验 */
+  * {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  
+  /* 消息列表容器 */
+  .message-list-container {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* 输入框滚动优化 */
+  textarea {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* 防止页面整体滚动 */
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* 触屏设备类的滚动优化（兼容性） */
+.touch-device * {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.touch-device .message-list-container {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.touch-device textarea {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.touch-device body {
+  overscroll-behavior-y: none;
+}

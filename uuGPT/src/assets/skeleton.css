@@ -1,0 +1,131 @@
+/*
+  通用骨架屏样式文件 (skeleton.css)
+  
+  文件描述：
+  - 定义通用骨架屏组件的基础样式和动画效果
+  - 提供可配置的骨架屏占位符样式（尺寸、宽度、布局等）
+  - 支持渐变动画效果，提升加载体验
+  
+  主要功能：
+  - 基础骨架项：统一的占位符样式和渐变动画
+  - 尺寸变体：sm, md, lg, xl 四种尺寸
+  - 宽度变体：full, 3/4, 1/2, 1/4, 5/6, 11/12, 2/3, 16 多种宽度
+  - 布局容器：支持纵向和横向布局，多种间距选项
+  
+  使用场景：
+  - 通用 Skeleton 组件的基础样式
+  - 聊天列表、消息列表等组件的加载占位符
+  - 任意需要加载状态展示的场景
+  
+  动画效果：
+  - skeleton-shimmer: 斜向渐变动画，3秒循环
+  
+  作者：uuGPT团队
+  创建时间：2024
+  更新：2024 - 重构为通用骨架屏样式
+*/
+
+/* ============================================
+   通用骨架屏样式 (Universal Skeleton)
+   ============================================ */
+
+/* 基础骨架屏项 */
+.skeleton-item {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #e5e7eb 25%, #d1d5db 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+}
+
+.skeleton-item.shimmer {
+  animation: skeleton-shimmer 3s ease-in-out infinite;
+}
+
+/* 骨架屏渐变动画 */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 不同尺寸的骨架屏 */
+.skeleton-item.sm {
+  height: 1rem;
+  border-radius: 0.25rem;
+}
+
+.skeleton-item.md {
+  height: 2rem;
+  border-radius: 0.5rem;
+}
+
+.skeleton-item.lg {
+  height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.skeleton-item.xl {
+  height: 4rem;
+  border-radius: 1rem;
+}
+
+/* 宽度变体 */
+.skeleton-item.w-full {
+  width: 100%;
+}
+
+.skeleton-item.w-3\/4 {
+  width: 75%;
+}
+
+.skeleton-item.w-1\/2 {
+  width: 50%;
+}
+
+.skeleton-item.w-1\/4 {
+  width: 25%;
+}
+
+.skeleton-item.w-5\/6 {
+  width: 83.333333%;
+}
+
+.skeleton-item.w-11\/12 {
+  width: 91.666667%;
+}
+
+.skeleton-item.w-2\/3 {
+  width: 66.666667%;
+}
+
+.skeleton-item.w-16 {
+  width: 4rem;
+}
+
+/* 骨架屏容器 */
+.skeleton-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeleton-container.row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.skeleton-container.gap-sm {
+  gap: 0.25rem;
+}
+
+.skeleton-container.gap-md {
+  gap: 0.5rem;
+}
+
+.skeleton-container.gap-lg {
+  gap: 1rem;
+}
+  

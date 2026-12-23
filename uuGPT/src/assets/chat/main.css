@@ -1,0 +1,653 @@
+/*
+  全局样式文件 (styles.css)
+  
+  文件描述：
+  - 应用的核心样式文件，定义全局样式、组件样式和布局规则
+  - 集成Tailwind CSS框架，提供响应式设计和主题系统
+  - 包含聊天界面、工具栏、文件上传、消息显示等核心功能样式
+  
+  主要功能：
+  - 全局布局：高度管理、响应式断点、容器样式
+  - 组件样式：工具栏、文件上传、消息显示、输入框
+  - 交互效果：悬停状态、过渡动画、可见性控制
+  - 主题系统：自定义CSS变量、颜色主题、间距规范
+  
+  样式分类：
+  - 布局样式：高度管理、容器布局、响应式设计
+  - 组件样式：工具栏、文件上传、消息显示、输入框
+  - 交互样式：悬停效果、过渡动画、状态变化
+  - 工具样式：Tailwind集成、自定义类、主题变量
+  
+  Tailwind集成：
+  - 使用@import导入Tailwind CSS
+  - 扩展和自定义Tailwind类
+  - 响应式断点支持
+  
+  响应式设计：
+  - 移动端优先设计
+  - 断点：1024px（桌面端）
+  - 自适应高度和布局
+  
+  作者：uuGPT团队
+  创建时间：2024
+*/
+
+/* Tailwind CSS 导入 - Tailwind CSS v3 语法 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 这些配置现在在 main.js 中通过 JavaScript 动态设置 */
+
+*{
+  font-family : 'Segoe UI', sans-serif; 
+}
+
+body {
+  background-color: whitesmoke;
+}
+
+.height-manager {
+height: calc(var(--app-height) * 100);
+}
+
+/* 在较大屏幕上，直接使用100vh */
+@media (min-width: 1024px) {
+.height-manager {
+  height: 100vh;
+}
+}
+ .tools {
+/* 隐藏显示 */
+opacity: 0;
+visibility: hidden;
+transition: opacity 0.2s, visibility 0.1s;
+margin-top: -0.25rem;
+}
+.message:hover .tools {
+/* 显示弹性布局 */
+opacity: 1;
+visibility: visible;
+} 
+
+@media (max-width: 1024px) {
+.tools {display: flex; opacity: 1; visibility: visible;}
+}
+.file-input {
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* 根据需要调整间距 */
+  /* 额外的样式使标签在视觉上更吸引人 */
+}
+
+/* 标签的悬停和激活状态 */
+.file-label:hover, .file-label:active {
+  background-color: #EBEDED; /* 替换为你的悬停颜色 */
+  cursor: pointer;
+}
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* 你可以根据图标和设计调整或移除间距 */
+  /* 确保按钮大小适合你的图标 */
+}
+
+
+
+.fileCount {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 24px; /* 圆的直径 */
+height: 24px; /* 圆的直径 */
+border-radius: 50%; /* 使元素成为圆形 */
+background-color: secondary; /* 透明背景 */
+font-size: 14px; /* 根据你的设计调整 */
+}
+
+.pdf-icon {
+width: 28px; /* 根据你的图标大小调整 */
+height: auto; }
+
+.pdf-icon:hover{
+background-color: #EBEDED;
+}
+
+.inputbox-container {
+width: 100%;
+justify-content: center;
+align-items: center;
+display: flex;
+border-radius: 1.25rem;
+}
+
+
+.message p {
+padding-bottom: 0.5rem;
+
+}
+
+/* 顶部栏样式 */
+.topbar{
+position: relative;
+}
+.topbar::after{
+content: "";
+  position: absolute;
+  top:100%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 1;
+}
+
+.toolbelt{
+
+transition: border 0.2s ease-in-out;
+}
+.toolbelt:hover{
+
+}
+.btn-custom,
+.btn-custom-down
+{
+@apply flex text-[0.8rem] px-[0.4rem] h-[1.75rem] rounded items-center gap-1 relative hover:bg-themegreyhover active:bg-themegreyhover;
+/* 隐藏显示 */
+}
+.btn-custom::after,
+.btn-custom-down::after {
+content: attr(data-tooltip);;
+position: absolute;
+bottom: 128%; /* 工具提示在图标上方 */
+left: 50%;
+transform: translateX(-50%);
+background-color: #000;
+color: #fff;
+padding: 8px 12px;
+border-radius: 8px;
+font-size: 14px;
+white-space: nowrap;
+opacity: 0;
+visibility: hidden;
+z-index: 1000;
+transition: opacity 0.2s ease-in-out;
+}
+
+/* 工具提示的小三角形 */
+.btn-custom::before,
+.btn-custom-down::before {
+content: "";
+position: absolute;
+bottom: 90%; /* 小三角形在工具提示和图标之间 */
+left: 50%;
+transform: translateX(-50%);
+border-width: 6px;
+border-style: solid;
+border-color: #000 transparent transparent transparent; /* 上边是黑色，其他透明 */
+opacity: 0;
+visibility: hidden;
+z-index: 1000;
+transition: opacity 0.2s ease-in-out;
+}
+.btn-custom-hover-hide::before{
+background:#0000;
+border-color: #0000;
+}
+
+.btn-custom-down::before{
+top:90%;
+}
+
+.btn-custom-down::after{
+top:128%;
+}
+
+
+.btn-custom:hover::after,
+.btn-custom:hover::before,
+.btn-custom-down:hover::after,
+.btn-custom-down:hover::before {
+opacity: 1;
+visibility: visible;
+}
+
+.copyButton::after{
+transform: translateX(-15%);
+}
+
+.copyButton::before {
+transform: translateX(0%);
+}
+
+.btn-edit{
+border-radius: 50%;
+width: 2rem;
+height: 2rem;
+}
+.icon-small{
+@apply h-4 w-4;
+min-width: 14px;
+min-height: 14px;
+}
+
+.btn-text{
+@apply text-[themegreen];
+}
+
+@media (max-width: 768px) {
+.btn-text{display:none;}
+}
+
+/* 文本区域 */
+.textarea-btn-set{
+bottom: 0.12rem;
+left: 0.75rem;
+width: calc( 100% - 1.75rem);
+}
+
+.select-custom{
+@apply flex text-[14px] mt-2 pb-1 px-2 bg-secondary h-[1.5rem] rounded items-center gap-1 hover:bg-themegreyhover text-themegreen focus:outline-themegreen border-themegreen;
+}
+
+/* 自定义整个滚动条 */
+::-webkit-scrollbar {
+width: 8px; /* 滚动条的宽度 */
+}
+
+/* 自定义滚动条轨道 */
+::-webkit-scrollbar-track-piece {
+background: #f1f1f1 !important; /* 轨道的背景颜色 */
+}
+
+/* 自定义滚动条的滑块 */
+::-webkit-scrollbar-thumb {
+background: #ccc; /* 滑块的背景颜色 */
+border-radius: 4px;
+}
+
+/* 当鼠标悬停在滑块上时的样式 */
+::-webkit-scrollbar-thumb:hover {
+background: #999; /* 滑块的背景颜色（悬停时） */
+}
+
+::-webkit-scrollbar-corner { background-color: #646464;}
+
+textarea::-webkit-scrollbar-track-piece{
+border-radius: 4px;
+cursor: default;
+}
+
+textarea::-webkit-scrollbar-thumb {
+border-radius: 4px;
+cursor: default;
+}
+
+textarea::placeholder {
+color: #666;
+}
+/* ::-webkit-scrollbar { width: 8px;}
+::-webkit-scrollbar-button {  background-color: #464d5c; height: 0px; }
+::-webkit-scrollbar-track-piece { background-color: #282c34;}
+::-webkit-scrollbar-thumb { height: 50px; background-color: #666; border-radius: 12px;}
+::-webkit-scrollbar-corner { background-color: #646464;}
+::-webkit-resizer { background-color: #666;} */
+
+
+.upload-files{
+
+}
+
+.clear-files{
+display: none;
+position: absolute;
+top: -4px;
+left: 0;
+background-color: rgba(0, 0, 0, 0.668);
+width: 28px;
+height: 28px;
+border-radius: 8px;
+@apply flex rounded items-center gap-1 hover:bg-themegreyhover;
+}
+.upload-files:hover .clear-files{
+display: inline-flex;
+}
+
+.upload-files .clear-files{
+display: none;
+}
+
+.upload-files:hover .file-count{
+opacity: 0;
+}
+
+
+
+.message-display h1,
+.message-display h2,
+.message-display h3,
+.message-display h4,
+.message-display h5,
+.message-display h6{
+font-weight: bold;
+position: relative;
+margin-bottom: 1em;
+padding-top: 0.25em;
+line-height: 1.2;
+background: transparent;
+z-index: 1;
+}
+
+.message-display h1::before, 
+.message-display h2::before, 
+.message-display h3::before, 
+.message-display h4::before, 
+.message-display h5::before, 
+.message-display h6::before  {
+content: attr(data-text);
+position: absolute;
+left: -0.2em;
+top: 0.4em;
+height: 1em;
+z-index: -1;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+pointer-events: none;
+color: transparent;
+border-radius: 0.5em;
+opacity: 0.3;
+background: linear-gradient(97deg, #A4EFD1 0%, #9EB3FA 28%, #CAB5FC 54%, #C17BFF 74%, #549CF9 100%);
+}
+
+.message-display h1 {
+font-size: 2rem; /* 等同于 40px */
+}
+
+.message-display h2 {
+font-size: 1.5rem; /* 等同于 24px */
+}
+
+.message-display h3 {
+font-size: 1.25rem; /* 等同于 20px */
+}
+
+.message-display h4 {
+font-size: 1.125rem; /* 等同于 18px */
+}
+
+.message-display h5 {
+font-size: 1rem; /* 等同于 16px */
+}
+
+.message-display h6 {
+font-size: 0.875rem; /* 等同于 14px */
+}
+
+/* 列表样式 */
+.message-display ul,
+.message-display ol {
+padding-left: 1.5em;
+margin: 0;
+list-style:outside;
+}
+
+.message-display ul li,
+.message-display ol li {
+margin-bottom: 0.5em;
+display: list-item;
+}
+
+
+
+.message-display ol li::marker,
+.message-display ul li::marker{
+color: #333 !important;
+opacity: 1;
+}
+
+
+.message-display ul li{
+list-style-type: disc;
+}
+
+.message-display ul li ul li{
+list-style-type: circle;
+}
+
+.message-display ol li ul li{
+list-style-type: circle;
+}
+
+
+.message-display ol li {
+list-style-type: decimal;
+}
+
+.message-display ol li ol li{
+list-style-type: lower-alpha;
+}
+
+/* 引用块样式 */
+.message-display blockquote {
+border-left: 4px solid #e2f3ff; /* 替换为你需要的高亮色 */
+padding-left: 1em;
+margin: 1em 0;
+color: #555;
+background-color: #f9f9f9;
+}
+
+/* 代码块样式 */
+.message-display pre,
+.message-display code {
+background-color: #0d0d0d;
+padding: 0.5em;
+border-radius: 0 0 4px 4px;
+color:white;
+font-size: 1rem;
+font-weight: 400;
+}
+code, pre {
+font-family: ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace!important;
+}
+/* 内联代码样式 */
+.message-display code {
+padding: 2px 4px;
+}
+
+/* 链接样式 */
+.message-display a {
+color: #007acc;
+text-decoration: none;
+}
+
+.message-display a:hover {
+text-decoration: underline;
+}
+
+/* 表格样式 */
+.message-display table {
+width: 100%;
+border-collapse: collapse;
+margin: 1em 0;
+}
+
+.message-display th,
+.message-display td {
+padding: 0.75em;
+border: 1px solid #ddd;
+text-align: left;
+}
+
+.message-display th {
+background-color: #f2f2f2;
+}
+
+/* 图片样式 */
+.message-display img {
+max-width: 100%;
+height: auto;
+margin: 1em 0;
+}
+
+/* 任务列表样式 */
+.message-display input[type="checkbox"] {
+margin-right: 0.5em;
+}
+
+/* 代码块高亮 */
+.hljs-type, .hljs-string, .hljs-number, .hljs-selector-id,  .hljs-quote, .hljs-template-tag, .hljs-deletion{
+color:#eb9d76 !important
+}
+
+.hljs-selector-class{
+color:#D2BA83;
+}
+
+.hljs-regexp, .hljs-symbol, .hljs-variable, .hljs-template-variable, .hljs-link, .hljs-selector-attr, .hljs-operator, .hljs-selector-pseudo{
+color: #3fba8b;
+}
+
+.hljs-tag .hljs-name, .hljs-tag .hljs-attr{
+color: #6abff7;
+}
+
+.hljs-tag, .hljs-punctuation {
+color: #aaa;
+}
+
+.hljs-comment, .hljs-quote, .hljs-deletion, .hljs-meta{
+color: #5e7e3a; 
+}
+
+.hljs-keyword{
+color: #6abff7;
+}
+
+/* 点赞和踩的动画 */
+.small-rotate-animation {
+animation: small-rotate-thumb 0.3s ease-in-out;
+}
+
+@keyframes small-rotate-thumb {
+0% {
+  transform: rotate(0deg);
+}
+25% {
+  transform: rotate(15deg);
+}
+50% {
+  transform: rotate(0deg);
+}
+75% {
+  transform: rotate(-15deg);
+}
+100% {
+  transform: rotate(0deg);
+}
+}
+
+.share-message-display blockquote {
+border:1px solid #ededed!important;
+padding-left: 1em;
+margin: 1em 0;
+color: #333;
+background-color: #f2f2f2 !important;
+border-radius: 4px!important;
+}
+
+/* 代码块样式 */
+.share-message-display pre,
+.share-message-display code {
+background-color: #f2f2f2 !important;
+padding: 0;
+border-radius: 4px!important;
+color:#333;
+margin: 0!important;
+}
+
+.share-message-display p code{
+display: inline-block!important;
+}
+
+.share-message-display .code-container{
+width: 100% !important;
+max-width: 100%!important;
+position: relative;
+margin: 0;
+}
+
+.share-message-display .copycode{
+margin: 0 !important;
+display: none !important;
+}
+
+.share-message-display h1,
+.share-message-display h2,
+.share-message-display h3,
+.share-message-display h4,
+.share-message-display h5,
+.share-message-display h6{
+font-weight: 900;
+position: relative;
+margin-bottom: 0.5rem;
+}
+
+/* 列表样式 */
+.share-message-display ul,
+.share-message-display ol {
+padding-left: 1.5em;
+margin: 0;
+list-style:outside;
+}
+
+.share-message-display ul li,
+.share-message-display ol li {
+margin-bottom: 0.5em;
+display: list-item;
+}
+
+
+
+.share-message-display ol li::marker,
+.share-message-display ul li::marker{
+color: #333 !important;
+opacity: 1;
+}
+
+
+.share-message-display ul li{
+list-style-type: disc;
+}
+
+.share-message-display ul li ul li{
+list-style-type: circle;
+}
+
+.share-message-display ol li ul li{
+list-style-type: circle;
+}
+
+
+.share-message-display ol li {
+list-style-type: decimal;
+}
+
+.share-message-display ol li ol li{
+list-style-type: lower-alpha;
+}
+
+.share-message-display p {
+font-weight: normal;
+}

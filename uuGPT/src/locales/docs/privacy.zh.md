@@ -1,3 +1,9 @@
+<!--
+中文注释：
+- 文件：privacy.zh.md（隐私政策·中文版）
+- 说明：请勿更改章节标题及参数占位符（如 {updateDate}/{writtenDate}）。修订需经审批。
+-->
+
 # UUGPT 隐私政策
 
 **最后更新：** {updateDate}

@@ -1,3 +1,9 @@
+<!--
+中文注释：
+- 文件：privacy.en.md（隐私政策·英文版）
+- 说明：法务文档，请勿随意改动条款结构与锚点。仅在法务审核通过后更新正文。
+-->
+
 # UUGPT Privacy Policy
 
 **Last Updated:** {updateDate}  

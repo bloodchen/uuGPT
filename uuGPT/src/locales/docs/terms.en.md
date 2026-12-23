@@ -1,3 +1,9 @@
+<!--
+中文注释：
+- 文件：terms.en.md（使用条款·英文版）
+- 说明：法律条款文档，更新请遵从法务流程；保持段落锚点与小节层级不变。
+-->
+
 # Terms of Service
 
 **Last Updated: {updateDate}**  

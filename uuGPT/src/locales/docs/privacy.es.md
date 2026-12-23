@@ -1,3 +1,9 @@
+<!--
+中文注释：
+- 文件：privacy.es.md（隐私政策·西班牙语版）
+- 说明：法务合规模板，更新需保持段落层级与占位符（如 {updateDate}）不变。
+-->
+
 # Política de Privacidad de UUGPT
 
 **Última actualización:** {updateDate}  

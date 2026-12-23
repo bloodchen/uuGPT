@@ -1,3 +1,9 @@
+<!--
+中文注释：
+- 文件：terms.es.md（使用条款·西班牙语版）
+- 说明：翻译版本与英文版保持一致的条款结构与标题，更新需双向同步。
+-->
+
 # Términos y Condiciones de Uso
 
 **Última actualización: {updateDate}**  

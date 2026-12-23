@@ -1,0 +1,33 @@
+{
+  "code": 0,
+  "models": {
+    "cheap": {
+      "Gemini 2.5 Flash": "gemini-2.5-flash",
+      "Gemini 2.0 Flash Lite": "gemini-2.0-flash-lite-001",
+      "GPT 4o Mini": "gpt-4o-mini",
+      "GPT 5 Mini": "gpt-5-mini",
+      "GPT 5 Nano": "gpt-5-nano",
+      "GPT 4.1 Mini": "gpt-4.1-mini",
+      "GPT 4.1 Nano": "gpt-4.1-nano",
+      "Deepseek R1": "deepseek-r1",
+      "Deepseek Chat": "deepseek-chat",
+      "Qwen 32b": "qwq-32b:free"
+    },
+    "normal": {
+      "Gemini Pro 1.5": "gemini-pro-1.5",
+      "GPT 5": "gpt-5",
+      "GPT 4o": "gpt-4o",
+      "Claude 3.5 Haiku": "claude-3.5-haiku",
+      "GPT 4.1": "gpt-4.1",
+      "Claude 3.7 Sonnet": "claude-3.7-sonnet",
+      "Claude Sonnet 4": "claude-sonnet-4",
+      "Qwen Plus": "qwen-plus"
+    },
+    "expensive": {
+      "GPT 5 Pro": "gpt-5-pro",
+      "Claude 3.7 Sonnet:Thinking": "claude-3.7-sonnet:thinking",
+      "Claude Opus 4": "claude-opus-4",
+      "Gemini 3.0 Pro": "gemini-3-pro-preview"
+    }
+  }
+}
