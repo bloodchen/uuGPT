@@ -141,13 +141,6 @@ npm install
 pnpm install
 ```
 
-### 环境变量
-```bash
-# 复制示例文件后按需修改
-copy .env.example .env
-copy .env.development.example .env.development
-```
-
 ### 开发环境
 本地开发默认使用 HTTPS，并读取 `ssl/_wildcard.uugpt.com-key.pem` 与 `ssl/_wildcard.uugpt.com.pem`。证书目录已被 git 忽略，需要自行放到本目录的 `ssl/` 下。
 
@@ -192,7 +185,7 @@ pnpm preview
 - **Netlify** - 静态网站托管
 
 ### 环境变量配置
-以 `.env.example` 和 `.env.development.example` 为准，复制成 `.env`、`.env.development` 后再改。不要把本地 `.env` 提交进仓库。
+仓库里已经带了 `.env` 和 `.env.development`，内容是接口地址和开关，没有密钥。生产构建读 `.env`，本地开发读 `.env.development`。
 
 ## 🔧 开发指南
 
@@ -323,10 +316,6 @@ export const useExampleStore = defineStore('example', {
 # 克隆团队公用仓库后进入源码目录
 git clone https://github.com/bloodchen/uuGPT.git
 cd uuGPT/uuGPT
-
-# 准备环境变量
-copy .env.example .env
-copy .env.development.example .env.development
 
 # 安装依赖
 pnpm install
